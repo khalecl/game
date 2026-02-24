@@ -1,122 +1,144 @@
-Strengths and Innovation
-Educational Integration Excellence
-The game's core strength lies in its seamless integration of real-world systems education with engaging gameplay. Unlike typical "edutainment" that feels forced, this design makes learning the actual gameplay mechanic. Players won't feel like they're studying - they'll be solving fascinating puzzles that happen to mirror real-world challenges.
-Systems Thinking Framework
-The multi-layered approach to teaching systems thinking is particularly brilliant:
+# 🏭 Supply Chain Idle
 
-Vertical Integration: From raw materials to finished products
-Horizontal Connections: Cross-sector dependencies and ripple effects
-Temporal Dynamics: Short-term vs long-term consequences
-Stakeholder Complexity: Multiple competing interests and trade-offs
+A 3D supply chain management simulation game built with React, Three.js, and Zustand.
 
-Progressive Complexity Design
-The scaffolding approach - starting with simple single-sector economies and gradually introducing complexity - mirrors excellent pedagogical practice. This prevents overwhelming new players while maintaining long-term engagement for experienced ones.
-Critical Analysis and Recommendations
-Technical Feasibility Concerns
-Performance Challenge: The 500MB limit with 60fps on iPhone 12 is extremely ambitious given the complexity. Consider:
+**This is NOT a clicker game** — it's a strategic simulation where you build farms, warehouses, and factories, manage production timers, and make market timing decisions.
 
-Implementing aggressive LOD (Level of Detail) systems
-Using procedural generation for content rather than storing everything
-Cloud-based computation for complex simulations with local caching
-Progressive download of scenario content
+![Supply Chain Idle](https://img.shields.io/badge/status-MVP-yellow) ![React](https://img.shields.io/badge/React-18-blue) ![Three.js](https://img.shields.io/badge/Three.js-r160-green)
 
-Scope Management: This is essentially 5-6 full games worth of content. Recommend:
+## 🎮 How to Play
 
-Launch with 2-3 core systems deeply implemented
-Use a modular DLC-style approach for additional complexity
-Beta test each system thoroughly before adding new ones
+### Core Loop
+1. **Build Farms** ($50) → Produce cotton every 5 seconds → Harvest manually
+2. **Sell cotton** at market price OR send to a **Warehouse** ($100) → Converts to cloth (8s)
+3. **Sell cloth** OR send to a **Factory** ($200) → Produces textiles (10s)
+4. **Sell textiles** for maximum profit — market prices fluctuate ±10% every 10 seconds!
 
-Gameplay Balance Considerations
-Accessibility vs Depth Paradox:
+### Strategy
+- **Quick cash:** Sell raw cotton immediately
+- **Higher margins:** Process through the full supply chain (cotton → cloth → textiles)
+- **Market timing:** Watch price arrows — sell when prices are high!
+- **Prestige:** Reset resources but keep buildings + gain permanent +5% production speed
 
-The target audience (30+ college-educated) is narrow but the complexity requires it
-Consider an optional "narrative mode" that guides players through scenarios
-Implement multiple difficulty levels that adjust complexity, not just numbers
+### Controls
+- **Mouse drag** — Rotate camera
+- **Right-drag** — Pan camera
+- **Scroll** — Zoom in/out
+- **Arrow keys / WASD** — Move camera
+- **D-pad buttons** — Bottom-right corner navigation
+- **ESC** — Cancel building placement
 
-Engagement Retention:
+## 🚀 Quick Start
 
-Add short-term rewards within long-term goals
-Include "aha moment" discoveries that feel like personal breakthroughs
-Create memorable crisis scenarios that stick with players
+```bash
+# Clone the repo
+git clone https://github.com/YOUR_USERNAME/supply-chain-idle.git
+cd supply-chain-idle
 
-Monetization Reality Check
-The non-profit model is admirable but may be unsustainable. Consider:
+# Install dependencies
+npm install
 
-Freemium Educational Model: Core game free, advanced scenarios paid
-Institutional Licensing: Schools/universities pay for classroom versions
-Grant Funding: Partner with educational foundations
-Hybrid Approach: Commercial version funds free educational version
+# Start dev server
+npm run dev
+```
 
-Implementation Prioritization
-Phase 1 MVP (Months 1-6)
-Focus on proving the core concept works:
+Open `http://localhost:3000` in your browser.
 
-Single Supply Chain: Implement one complete chain (e.g., electronics)
-Basic Economics: Supply/demand with realistic price formation
-Simple UI: Focus on clarity over beauty initially
-Core Learning Loop: Measure if players actually understand concepts better
+## 📦 Build for Production
 
-Phase 2 Expansion (Months 7-12)
-Add depth to proven systems:
+```bash
+npm run build
+npm run preview
+```
 
-Second Industry: Add agriculture or energy
-Trade System: Simple international trade mechanics
-Crisis Scenarios: 2-3 well-crafted challenges
-Multiplayer Foundation: Asynchronous challenges first
+The built files will be in `dist/`.
 
-Phase 3 Refinement (Year 2)
-Polish and expand:
+## 🗂️ Project Structure
 
-AI Opponents: Different strategic personalities
-Advanced Scenarios: Climate change, automation
-Community Features: Mentoring, workshops
-Impact Measurement: Prove educational effectiveness
+```
+supply-chain-idle/
+├── index.html              # Entry HTML
+├── package.json            # Dependencies & scripts
+├── vite.config.js          # Vite configuration
+├── tailwind.config.js      # Tailwind CSS config
+├── postcss.config.js       # PostCSS config
+├── public/
+│   ├── favicon.svg         # Browser tab icon
+│   └── models/             # 3D GLB models
+│       ├── characters/     # Worker models
+│       ├── landscape/      # Trees, rocks, mountains, bushes
+│       ├── items/          # Cotton, cloth, textile models
+│       ├── effects/        # Particle effect models
+│       └── vehicles/       # Cart, truck models
+└── src/
+    ├── main.jsx            # React entry point
+    ├── App.jsx             # App wrapper + error boundary
+    ├── index.css           # Tailwind + global styles
+    ├── components/
+    │   └── Game3D.jsx      # Main game UI + 3D canvas
+    ├── lib/
+    │   └── three-renderer.js  # 3D engine, model loading, world gen
+    └── store/
+        └── gameStore.js    # Zustand game state (buildings, economy, production)
+```
 
-Risk Mitigation Strategies
-Educational Accuracy
+## 🎨 3D Models
 
-Expert Advisory Board: Economists, engineers, policy experts
-Peer Review Process: Academic validation of scenarios
-Continuous Updates: Reflect real-world changes
-Transparency: Show sources and assumptions
+The game loads GLB models from `public/models/`. If a model file is missing, the engine automatically uses a procedural fallback (colored geometric shapes), so the game always works.
 
-Player Frustration
+### Model Folders
 
-Multiple Valid Solutions: Avoid "one right answer" design
-Failure as Learning: Make mistakes interesting, not punishing
-Contextual Hints: Smart assistance without hand-holding
-Community Support: Peer learning and discussion
+| Folder | Models | Purpose |
+|--------|--------|---------|
+| `characters/` | worker-base, worker-farmer, worker-processor, worker-factory | Decorative workers near buildings |
+| `landscape/` | tree-oak, tree-pine, rock-large, rock-small, grass-tuft, bush, mountain-low, mountain-high | World scenery |
+| `buildings/` | farm, warehouse, factory | Player-placed buildings |
+| `items/` | cotton-bundle, cloth-roll, textile-box | Decorative resource items |
+| `effects/` | smoke-particle, dust-particle, spark-particle | Particle effects |
+| `vehicles/` | cart, truck | Decorative vehicles |
 
-Cultural Sensitivity
+### Auto-Scaling
+Models are automatically scaled to fit the world proportions based on their bounding box. Target heights are defined in `three-renderer.js` → `targetSizes`. Adjust these numbers if your models look too big or small.
 
-Diverse Perspectives: Multiple cultural/economic models as valid
-Localization Depth: Not just translation but cultural adaptation
-Inclusive Design: Accessibility from the ground up
-Global Advisory Team: Representatives from different regions
+## ⚖️ Game Balance
 
-Unique Selling Propositions
+| Building | Cost | Timer | Op Cost | Output |
+|----------|------|-------|---------|--------|
+| Farm | $50 | 5s | $1 | 1 Cotton |
+| Warehouse | $100 | 8s | $2 | Cotton → Cloth (80% ratio) |
+| Factory | $200 | 10s | $5 | 2 Cloth → 1 Textile |
 
-"The Game That Makes You Smarter": Measurable cognitive improvement
-Real-World Applicability: Skills transfer to career and life decisions
-Collaborative Competition: Compete through cooperation
-Living Educational Platform: Constantly updated with current events
-Transparent Impact: Show how playing improves understanding
+| Resource | Price Range | Base Price |
+|----------|-------------|------------|
+| Cotton | $1.00 — $4.00 | $2.50 |
+| Cloth | $2.00 — $8.00 | $5.00 |
+| Textiles | $5.00 — $19.00 | $12.00 |
 
-Success Metrics Refinement
-Short-term (Launch to 6 months)
+- **Starting money:** $100
+- **Market fluctuation:** ±10% every 10 seconds
+- **Prestige bonus:** +5% production speed per level (stacking)
 
-Player retention: 40% monthly active users
-Learning validation: 25% improvement in systems thinking tests
-Community engagement: 10% participate in discussions
-Word-of-mouth: 30% organic growth month-over-month
+## 🛠️ Tech Stack
 
-Long-term (2+ years)
+- **React 18** + **Vite** — Fast dev server & builds
+- **Three.js r160** — 3D rendering with OrbitControls & GLTFLoader
+- **Zustand** — Lightweight state management with persistence
+- **Tailwind CSS** — Utility styling
 
-Educational adoption: 100+ universities using in curriculum
-Policy impact: Cited in at least 5 policy papers
-Global reach: Players from 50+ countries
-Sustained engagement: 20% still active after 2 years
+## 📋 Roadmap
 
-Final Verdict
-This game concept has the potential to be genuinely transformative - not just another strategy game, but a tool for creating more informed, systems-thinking citizens. The challenge will be maintaining the educational integrity while ensuring it remains engaging enough to compete with pure entertainment options.
-The key to success will be ruthless prioritization in early development, proving the core educational gameplay loop works before expanding, and building a community that values learning as much as winning. If executed well, this could become the "Civilization for the real world" - a game that's remembered not just for being fun, but for making its players genuinely wiser about how our world works.
+- [x] Core game loop (build → produce → harvest → sell)
+- [x] 3D world with GLB model loading
+- [x] Market price fluctuations
+- [x] Prestige system
+- [x] Camera controls (orbit + keyboard + D-pad)
+- [ ] Sound effects
+- [ ] Achievements system
+- [ ] Leaderboards
+- [ ] Multi-chain supply routes
+- [ ] Firebase integration
+- [ ] Mobile touch optimization
+
+## 📄 License
+
+MIT
